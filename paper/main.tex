@@ -1,0 +1,904 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1.15in]{geometry}
+\usepackage{booktabs,longtable}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem*{theoremA}{Theorem A}
+\newtheorem*{theoremB}{Theorem B}
+\newtheorem*{theoremC}{Theorem C}
+\newtheorem*{theoremD}{Theorem D}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{question}[theorem]{Question}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\cC}{\mathcal{C}}
+\newcommand{\Bcl}{\overline{B}}
+\newcommand{\Bop}{B^{\circ}}
+\newcommand{\kop}{k^{\circ}}
+\newcommand{\kcl}{\bar k}
+\setlength{\emergencystretch}{2.5em}
+
+\begin{document}
+
+\title{Colorful neighborhood KKMS theorems on products of simplices}
+\author{Yitzchak Shmalo}
+\date{28 November 2026}
+\address{Einstein Institute of Mathematics, The Hebrew University of Jerusalem, Jerusalem, Israel}
+\email{yitzchak.shmalo@gmail.com}
+\subjclass[2020]{54H25, 52A35, 05B35, 05D40}
+\keywords{KKM theorem, KKMS cover, neighborhood Sperner lemma, Lebesgue covering theorem, colorful KKM theorem,
+Rado's theorem, product of simplices}
+
+\begin{abstract}
+In a product $P$ of $d$ simplices, with the maximum norm on barycentric coordinates, every
+Knaster--Kuratowski--Mazurkiewicz--Shapley (KKMS) cover has, for each integer $k\ge1$, a closed ball of radius $1/(2k)$
+meeting $\lceil(1+1/k)^d\rceil$ of its sets with distinct face indices. This gives the constant $c=1$ in the bound
+$(1+c\varepsilon)^d$ recorded by McGinnis and Zerbib, and $1$ is best possible already on the cube; for colorings of
+the cube with no color on two opposite facets we find the number of colors that some small ball must meet, up to a
+factor polynomial in $d$. McGinnis and Zerbib ask for a colorful version, and we show that any $\lceil(2k/(2k-1))^d\rceil$ KKMS covers of $P$ have a closed ball of radius $1/(2k)$
+meeting one set from each, with distinct face indices, and that the rate $2k/(2k-1)$ is best possible on the cube; the
+proof deletes vertex labels at random and uses Rado's theorem.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+We prove a neighborhood version of the KKMS theorem on products of simplices with the best constant, a colorful
+version for many covers with the best exponential rate, and matching upper bounds on the cube. Precise definitions are
+in Section~\ref{sec:notation}, and a table of symbols is at the end.
+
+\subsection*{The problem}
+The theorem of Knaster, Kuratowski and Mazurkiewicz~\cite{KKM}, the KKM theorem, says that if closed sets $A_1,\dots,A_n$ cover the
+simplex $\Delta_{n-1}$ and every face of the simplex is covered by the sets indexed by its own vertices, then the $n$
+sets have a common point. Shapley~\cite{Shapley} allowed one set $A_F$ for every face $F$ of the simplex, under the
+condition that each face is covered by the sets of its own faces; such a family is a \emph{KKMS cover} (for
+Knaster, Kuratowski, Mazurkiewicz and Shapley), and Shapley's
+theorem finds a point lying in sets whose faces are balanced. Komiya~\cite{Komiya} extended the KKMS theorem to
+polytopes. There are colorful versions: Gale~\cite{Gale} showed that $n$ KKM covers of $\Delta_{n-1}$, possibly
+different, have a common point lying in one set from each cover with the $n$ indices all different, Shih and
+Lee~\cite{ShihLee} proved a colorful KKMS theorem, and McGinnis~\cite{McGinnisMatroid} recently proved a version
+in which the covers carry the structure of a matroid. The survey of McGinnis and Zerbib~\cite{MZ} describes these
+results and many applications.
+
+A \emph{neighborhood} version asks for a small ball that meets many sets, rather than a point lying in many sets. Vander
+Woude, Dixon, Pavan, Radcliffe and Vinodchandran proved such a theorem on the cube~\cite{VDPRVrounding,VDPRVcube}. Color
+the points of $[0,1]^d$ so that no color is used on two opposite facets. Then for every $\varepsilon>0$ some open
+ball of radius $\varepsilon$ in the maximum norm meets at least $(1+\varepsilon/(1+\varepsilon))^d$ colors, and so at
+least $(1+\frac23\varepsilon)^d$ colors when $\varepsilon\le1/2$~\cite[Theorem~1.3]{VDPRVcube}. McGinnis and Zerbib
+state the extension to products of simplices~\cite[Theorem~2.8]{MZ}, crediting it to Vander Woude and Zerbib: if $P$ is
+a product of $d$ simplices and $\cC$ is a KKMS cover of $P$, then there is a constant $c$ such that for every
+$\varepsilon\in(0,1/2]$ some $\varepsilon$-ball in $P$ meets at least $(1+c\varepsilon)^d$ sets of $\cC$. Their
+Problem~2.9 asks for a colorful version of this theorem~\cite[Problem~2.9]{MZ}.
+
+The survey fixes neither the metric nor the constant. Throughout we use the maximum of the differences of all
+barycentric coordinates, defined in Section~\ref{sec:notation}; on the cube $[0,1]^d$, viewed as a product of $d$
+segments, it is the usual maximum norm. A \emph{colorful version} is read here as follows. Several KKMS covers
+$\cC^1,\dots,\cC^R$ of $P$ are given, possibly all different, and we look for one ball that meets one set from each
+cover, the $R$ sets having pairwise distinct face indices. When all the covers are equal this is a statement about one
+cover, as in Gale's theorem.
+
+\subsection*{Results}
+Let $P=\Delta_{h_1-1}\times\dots\times\Delta_{h_d-1}$ with $h_i\ge2$, so that the $i$-th factor is a simplex with $h_i$
+vertices. A KKMS cover of $P$ is a family $\{A_F\}$ of subsets of $P$, one for each nonempty face $F$ of $P$, such that
+every face $\sigma$ of $P$ is contained in the union of the sets $A_F$ with $F\subseteq\sigma$
+(Definition~\ref{def:kkms}). The survey asks that the sets be all closed or all open; our lower bounds use only the
+covering condition. Balls are taken inside $P$, with centers in $P$. A ball \emph{meets} a set if they have a point in
+common.
+
+\begin{theoremA}
+Let $k_1,\dots,k_d\ge1$ be integers and put
+\[
+G=\prod_{i=1}^d\Bigl(1+\frac{h_i-1}{k_i}\Bigr),\qquad r=\max_{1\le i\le d}\frac{h_i-1}{h_ik_i}.
+\]
+For every KKMS cover $\{A_F\}$ of $P$ there is a point $c\in P$ such that the closed ball of radius $r$ about $c$ meets
+at least $\lceil G\rceil$ of the sets $A_F$, with pairwise distinct faces $F$. In particular, applying this to a
+cube face of $P$ (one edge from each factor, Section~\ref{sec:notation}) with all $k_i=k$: for every integer $k\ge1$
+some closed ball of radius $1/(2k)$ meets at least $\lceil(1+1/k)^d\rceil$ of the sets, with distinct faces, and for
+$0<\varepsilon\le1/2$ and $k=\lfloor1/(2\varepsilon)\rfloor+1$ some open ball of radius $\varepsilon$ meets at least
+$\lceil(1+1/k)^d\rceil\ge\lceil(1+\varepsilon)^d\rceil$ of them.
+\end{theoremA}
+
+In words: however the sets of a KKMS cover are chosen, some ball of radius $1/(2k)$ meets sets with at least
+$(1+1/k)^d$ different faces, a number that grows exponentially with the dimension at every fixed radius. On $P$ itself
+the radius $r$ can be larger than $1/(2k)$ when some $h_i>2$; the cube face is what gives the radius $1/(2k)$.
+
+So Theorem~2.8 of~\cite{MZ} holds with $c=1$. Theorem~B shows that $1$ is the best constant, already on the cube and
+already for closed covers. To state it, write $t=(t_1,\dots,t_d)$ for the coordinates of $[0,1]^d$ and call a map $\chi$ from $[0,1]^d$ to a set of
+colors a \emph{legal coloring} if
+no color takes values both on the facet $\{t_i=0\}$ and on the opposite facet $\{t_i=1\}$, for any $i$. Let
+$H^\circ(d,\varepsilon)$ be the largest integer $m$ such that for every legal coloring some open ball of radius
+$\varepsilon$ about a point of the cube meets at least $m$ colors, and let $\overline H(d,\varepsilon)$ be the same
+number for closed balls. These are the functions $K^\circ(d,\varepsilon)$ and $\overline K(d,\varepsilon)$
+of~\cite[Section~4]{VDPRVcube}. For $\varepsilon>0$ put
+\[
+\kop(\varepsilon)=\Bigl\lfloor\frac1{2\varepsilon}\Bigr\rfloor+1,\qquad \kcl(\varepsilon)=\Bigl\lceil\frac1{2\varepsilon}\Bigr\rceil,
+\]
+the least integers $k$ with $1/(2k)<\varepsilon$ and with $1/(2k)\le\varepsilon$, respectively. The finite quantity
+$A(d,k)$ in the next theorem is the least possible largest number of labels on the corners of a cell of the grid
+$\{0,\dots,k\}^d$, over labelings that respect the facets (Definition~\ref{def:table}).
+
+\begin{theoremB}
+For all $d\ge1$ and $\varepsilon>0$,
+\[
+H^\circ(d,\varepsilon)=A\bigl(d,\kop(\varepsilon)\bigr),\qquad \overline H(d,\varepsilon)=A\bigl(d,\kcl(\varepsilon)\bigr),
+\]
+and for every integer $k\ge1$
+\[
+\Bigl\lceil\Bigl(1+\frac1k\Bigr)^d\Bigr\rceil\ \le\ A(d,k)\ <\ 4\bigl(1+d\log(2k+2)\bigr)\Bigl(1+\frac1k\Bigr)^d .
+\]
+Moreover, for every $\varepsilon>0$ there is a closed KKMS cover of $[0,1]^d$ such that every open ball of radius
+$\varepsilon$ meets at most $A(d,\kop(\varepsilon))$ of its sets, and one such that every closed ball of radius
+$\varepsilon$ meets at most $A(d,\kcl(\varepsilon))$ of its sets.
+\end{theoremB}
+
+Thus $H^\circ(d,\varepsilon)^{1/d}\to1+1/\kop(\varepsilon)$ as $d\to\infty$, for each fixed $\varepsilon$. At
+$\varepsilon=1/2$ the open-ball rate is $3/2$, so no constant $c>1$ can serve in a bound $(1+c\varepsilon)^d$ valid for
+all $d$ and all $\varepsilon\in(0,1/2]$, for colorings or for closed KKMS covers. The authors of~\cite{VDPRVcube}
+showed that such a constant must satisfy $c\le1.42$, gave the upper bound $H^\circ(d,\varepsilon)\le\overline
+H(d,\varepsilon)\le(n+1)^{\lceil d/n\rceil}$ for $\varepsilon\le1/(2n)$, and asked whether this bound is nearly
+tight~\cite[Section~4]{VDPRVcube}. Theorem~B determines $H^\circ$ and $\overline H$ up to a factor polynomial in $d$.
+For each fixed $n\ge2$ it shows that, as $d$ grows, the bound $(n+1)^{\lceil d/n\rceil}$ is exponentially larger than
+the true value. Small exact values of $A(d,k)$ are in Table~\ref{tab:values}.
+
+The same authors asked for the ranges of $K^\circ(d,\cdot)$ and $\overline K(d,\cdot)$~\cite[Question~4.1]{VDPRVcube},
+and in the discussion that follows that question they asked whether these functions are constant on the open intervals
+between consecutive points $1/(2n)$; the same discussion is Section~8.3 of Vander Woude's
+dissertation~\cite{VWthesis}. Theorem~B shows that they are. For $k\ge2$, $H^\circ(d,\cdot)$ is constant on the
+interval $(1/(2k),1/(2k-2)]$ and $\overline H(d,\cdot)$ on $[1/(2k),1/(2k-2))$; for $k=1$ the intervals are
+$(1/2,\infty)$ and $[1/2,\infty)$. Since $A(d,k)=d+1$ for $k\ge d$ (Section~\ref{sec:cube}), both ranges equal
+$\{A(d,k):1\le k\le d\}$, so Question~4.1 of~\cite{VDPRVcube} reduces to the finite numbers $A(d,k)$. With
+Table~\ref{tab:values} this gives the range $\{3,4\}$ for $d=2$ and $\{4,8\}$ for $d=3$. Since $H^\circ(d,\cdot)$ is
+nondecreasing, $A(d,k)$ is nonincreasing in $k$, so the range for $d=4$ is $\{5,6,16\}$ whichever of $5$ and $6$ is
+the value of $A(4,3)$. For $d=5$ the range depends on $A(5,3)$ and $A(5,4)$, which lie between $6$ and $8$ and are not
+known, and its size remains open in general.
+
+For several covers, let $J_1,\dots,J_d$ be independent random variables with $\Pr(J_i=1)=1/k_i$ and $\Pr(J_i=0)=1-1/k_i$,
+and put $J=J_1+\dots+J_d$.
+
+\begin{theoremC}
+Let $k\ge1$ and let $R\le\lceil(2k/(2k-1))^d\rceil$. For any $R$ KKMS covers $\cC^1,\dots,\cC^R$ of $P$, with
+$\cC^w=\{A^w_F\}$, there are a point $c\in P$ and pairwise distinct faces $F_1,\dots,F_R$ of $P$ such that the closed
+ball of radius $1/(2k)$ about $c$ meets $A^w_{F_w}$ for every $w$. More generally, take all $k_i=k$ in the
+definition of $J$; if $1\le s\le R$ and $R\,\E[1/(s+2^J)]<1$, then some closed ball of radius $1/(2k)$ meets sets from at
+least $R-s+1$ of the covers, one from each, with pairwise distinct face indices.
+\end{theoremC}
+
+For an open radius $r\in(0,1/2]$ take $k=\kop(r)$; then $2k/(2k-1)\ge(1+2r)/(1+r)$, so any
+$R\le\lceil((1+2r)/(1+r))^d\rceil$ KKMS covers have an open ball of radius $r$ meeting one set from each, with distinct
+indices. Since $(1+2r)/(1+r)\ge1+\frac23r$ for $r\le1/2$, this answers Problem~2.9 of~\cite{MZ} with the constant
+$c=2/3$, for $\lceil(1+\frac23r)^d\rceil$ covers. The base $(1+2r)/(1+r)=1+r/(1+r)$ is the base of the uncolored bound
+of~\cite[Theorem~1.3]{VDPRVcube}. The general form in Theorem~C can give more: for $k=2$ and $d=8$ the first statement
+allows $\lceil(4/3)^8\rceil=10$ covers, and the condition $R\,\E[1/(1+2^J)]<1$ allows $12$ (Example~\ref{ex:eight}).
+The proof gives the theorem with independence in a matroid in place of distinct covers (Remark~\ref{rem:matroid}).
+
+When all the covers are equal, Theorem~C produces $\lceil(2k/(2k-1))^d\rceil$ sets of one cover meeting a ball, fewer
+than the $\lceil(1+1/k)^d\rceil$ of Theorem~A when $k\ge2$. The last result shows that this loss cannot be avoided:
+asking for one set from each of many prescribed covers is exponentially harder than asking for many sets of one cover.
+For $s\ge1$ and $r>0$ let $B_d(s,r)$ be the least $R$ for which there are $R$ closed KKMS covers of $[0,1]^d$ such that
+in every ball of radius $r$, any choice of sets from distinct covers with distinct indices meeting the ball leaves out at
+least $s$ of the covers; the $R$ covers need not be distinct. Its value depends on whether the balls are open or
+closed, and the next theorem treats both.
+
+\begin{theoremD}
+Let $k=\kop(r)$ for open balls and $k=\kcl(r)$ for closed balls, let $J$ be binomial with parameters $d$ and $1/k$, and
+put $H_d(s,k)=\bigl(\E[1/(s+2^J)]\bigr)^{-1}$. Then $B_d(s,r)\ge H_d(s,k)$. If $k\ge2$, then
+\[
+B_d(s,r)\le(d+1)\bigl(2+d\log k\bigr)H_d(s,k),
+\]
+and if $k=1$, then $B_d(s,r)=s+2^d$. In particular
+\[
+\lim_{d\to\infty}\bigl(B_d(1,r)-1\bigr)^{1/d}=\frac{2k}{2k-1}.
+\]
+\end{theoremD}
+
+Since $B_d(1,r)-1$ is the largest number of covers that is always fully represented in some ball, Theorem~D says the
+rate $2k/(2k-1)$ of Theorem~C is sharp. At $r=1/2$ with open balls, $k=2$ and the rate is $4/3=1+\frac23\cdot\frac12$,
+so the constant $2/3$ in the colorful statement cannot be increased.
+
+\subsection*{How the proofs go}
+All four theorems are reduced to a grid. For one cover (Theorem~A), sample the cover at the points of $P$ whose
+barycentric coordinates in factor $i$ are multiples of $1/k_i$. At each sample point choose a set of the cover that
+contains it and a vertex of that set's face. Subtracting that vertex, scaled by $1/k_i$, moves each sample point to a
+point of a smaller grid, and the vertex can be read off from the two points. There are $G$ times as many sample points
+as points of the smaller grid, so some point of the smaller grid receives $\lceil G\rceil$ sample points, which carry
+distinct vertices and therefore distinct faces, and these sample points lie within $r$ of one point.
+
+For the cube (Theorem~B), sampling a coloring on the grid $\{0,\dots,k\}^d/k$ gives a labeling of the grid, and every
+cell of the grid fits in a ball of radius $1/(2k)$; conversely a labeling of the grid can be pulled back to a coloring
+of the cube along a map that sends every ball into one cell. So the continuous problem is equal to a finite one. The
+upper bound comes from a random family of boxes: each box misses one end of each axis, every grid point lies in $k^d$
+boxes, and every cell meets $(k+1)^d$ of them. Choosing each box independently with probability about $d\log k/k^d$
+covers every grid point, while every cell meets only about $d\log k\,(1+1/k)^d$ chosen boxes.
+
+For several covers (Theorem~C), each grid point carries $R$ records, one per cover, each consisting of a cover and a
+vertex (its \emph{anchor}). We delete each of the $2^d$ anchors at random with probability $u$ and measure how many
+covers lose all their records in a cell. A submodularity inequality along each axis bounds the average over cells by an
+average over certain product sets $T$ (\emph{transversal boxes}), in which different points have disjoint sets of
+possible anchors; on such a set the expected loss is at most $Ru^{|T|}$. On the other hand, if a cell cannot represent $R-s+1$ covers with distinct anchors,
+Rado's theorem produces $m$ anchors whose deletion costs at least $s+m$ covers. Integrating in $u$ against $u^{s-1}$
+compares the two bounds and gives the condition $R\,\E[1/(s+2^J)]<1$. For Theorem~D we place $k$ thresholds on each
+axis, let a threshold vector define a cover by boxes, and give groups of owners randomly chosen threshold vectors so that
+every ball misses some owner of some group.
+
+\subsection*{Layout}
+Table~\ref{tab:map} lists what each section proves and what it uses.
+
+\begin{table}[ht]
+\centering
+\caption{What each section proves and what it uses.}\label{tab:map}
+\begin{tabular}{lll}
+\toprule
+Section & Proves & Uses\\ \midrule
+\ref{sec:notation} & notation; cells fit in balls (Lemma~\ref{lem:cellball}) & --\\
+\ref{sec:single} & Theorem~A & Section~\ref{sec:notation}\\
+\ref{sec:cube} & Theorem~B, small values & Sections~\ref{sec:notation}, \ref{sec:single}\\
+\ref{sec:colorful} & Theorem~C (finite form Theorem~\ref{thm:finite}) & Section~\ref{sec:notation}, Rado's theorem\\
+\ref{sec:sharp} & Theorem~D & Sections~\ref{sec:notation}, \ref{sec:colorful}\\
+\ref{sec:questions} & remarks and questions & --\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Notation}\label{sec:notation}
+
+\subsection*{Products of simplices}
+Throughout, $\log$ is the natural logarithm. For $h\ge2$ let $\Delta_{h-1}=\{x\in\mathbb R^h: x_l\ge0,\ \sum_l x_l=1\}$, the simplex with vertices
+$e_1,\dots,e_h$. We write $[h]=\{1,\dots,h\}$ and identify a nonempty subset $S\subseteq[h]$ with the face
+$\{x\in\Delta_{h-1}: x_l=0\text{ for }l\notin S\}$. A point of $P=\prod_{i=1}^d\Delta_{h_i-1}$ is a tuple
+$x=(x^{(1)},\dots,x^{(d)})$ with $x^{(i)}\in\Delta_{h_i-1}$; its numbers $x^{(i)}_l$ are its barycentric coordinates.
+The distance used throughout is
+\[
+\|x-y\|=\max_{1\le i\le d}\ \max_{1\le l\le h_i}\bigl|x^{(i)}_l-y^{(i)}_l\bigr|.
+\]
+For $c\in P$ and $r>0$ the closed ball is $\Bcl(c,r)=\{x\in P:\|x-c\|\le r\}$ and the open ball is
+$\Bop(c,r)=\{x\in P:\|x-c\|<r\}$.
+
+The nonempty faces of $P$ are the products $F=F_1\times\dots\times F_d$ of nonempty faces $F_i\subseteq[h_i]$ of the
+factors. Its vertices, the \emph{joint vertices} of $P$, are the tuples $a=(a_1,\dots,a_d)$ with $a_i\in[h_i]$. The
+\emph{carrier} $\sigma(x)$ of a point $x$ is the smallest face containing it, namely
+$\prod_i\{l: x^{(i)}_l>0\}$.
+
+\begin{definition}\label{def:kkms}
+A \emph{KKMS cover} of $P$ is a family $\cC=\{A_F\}$ of subsets of $P$, one for each nonempty face $F$, some possibly
+empty, such that every face $\sigma$ of $P$ satisfies $\sigma\subseteq\bigcup_{F\subseteq\sigma}A_F$. Equivalently,
+every $x\in P$ lies in some $A_F$ with $F\subseteq\sigma(x)$. In~\cite{MZ} the sets of a cover are also required to be
+all closed or all open; the lower bounds below use only the covering condition.
+\end{definition}
+
+The equivalence holds because $x$ lies in the face $\sigma(x)$ and every face containing $x$ contains $\sigma(x)$.
+
+\subsection*{The cube}
+When every $h_i=2$, the product is the cube. We write a point of a segment $\Delta_1$ as $(1-t,t)$ with
+$t\in[0,1]$, so that $P$ is identified with $[0,1]^d$ and $\|x-y\|=\max_i|t_i-t'_i|$ is the usual maximum norm. The
+joint vertices are the bit strings $a\in\{0,1\}^d$, and the carrier of a point $t$ consists of the vertices $a$ with
+$a_i=t_i$ whenever $t_i\in\{0,1\}$.
+
+If one edge $\{u_i,v_i\}\subseteq[h_i]$ is chosen in each factor, the product $E=\prod_i\{u_i,v_i\}$ is a face of $P$
+which is a cube, with $t_i$ the coordinate of $x^{(i)}$ at $v_i$. Distances between points of $E$ are the same in $P$
+and in the cube, since the other barycentric coordinates vanish. If $\{A_F\}$ is a KKMS cover of $P$, then the sets
+$A_F\cap E$ with $F\subseteq E$ form a KKMS cover of $E$, because the carrier of a point of $E$ is contained in $E$.
+
+\subsection*{Grids and cells}
+For integers $k_1,\dots,k_d\ge1$ let $\Gamma=\prod_i\{0,1,\dots,k_i\}$. A \emph{cell} is a point
+$q\in\prod_i\{0,\dots,k_i-1\}$, and its \emph{corners} are the $2^d$ points of $V_q=q+\{0,1\}^d$. A bit string
+$a\in\{0,1\}^d$ is a \emph{legal anchor} at $x\in\Gamma$ if $a_i=0$ whenever $x_i=0$ and $a_i=1$ whenever $x_i=k_i$.
+
+\begin{lemma}\label{lem:cellball}
+Let $E$ be a cube face of $P$ as above, and identify $x\in\Gamma$ with the point of $E$ with coordinates
+$t_i=x_i/k_i$. The corners of a cell $q$ lie in the closed ball of radius $\max_i1/(2k_i)$ about the point with
+coordinates $(q_i+\frac12)/k_i$.
+\end{lemma}
+
+\begin{proof}
+On the edge of the $i$-th factor the two barycentric coordinates are $1-t_i$ and $t_i$, and both change by
+$|x_i-q_i-\frac12|/k_i=1/(2k_i)$ between a corner and the center.
+\end{proof}
+
+\section{One cover: proof of Theorem A}\label{sec:single}
+
+In factor $i$ use the grid of points $j/k_i$, where $j\in\mathbb Z_{\ge0}^{h_i}$ has coordinate sum $k_i$; this is a
+point of $\Delta_{h_i-1}$. Let $X$ be the set of tuples $j=(j_1,\dots,j_d)$ of such vectors, and let $Y$ be the set of
+tuples $\eta=(\eta_1,\dots,\eta_d)$ of vectors $\eta_i\in\mathbb Z_{\ge0}^{h_i}$ with coordinate sum $k_i-1$. The number
+of vectors in $\mathbb Z_{\ge0}^h$ with sum $n$ is $\binom{n+h-1}{h-1}$, so
+\[
+\frac{|X|}{|Y|}=\prod_{i=1}^d\binom{k_i+h_i-1}{h_i-1}\binom{k_i+h_i-2}{h_i-1}^{-1}=\prod_{i=1}^d\frac{k_i+h_i-1}{k_i}=G .
+\]
+
+\begin{proof}[Proof of Theorem A]
+For every face $F$ of $P$ fix once and for all a joint vertex $b(F)\in F$. Let $j\in X$ and let $x$ be the point with
+blocks $x^{(i)}=j_i/k_i$. By Definition~\ref{def:kkms} there is a face $F$ with $F\subseteq\sigma(x)$ and $x\in A_F$;
+choose one and call $a=b(F)$ the \emph{anchor} of $j$. Since $a_i\in F_i$ and $F_i$ is contained in the support of
+$j_i$, the coordinate $j_{i,a_i}$ is at least $1$. Hence
+\[
+\eta=\bigl(j_1-e_{a_1},\dots,j_d-e_{a_d}\bigr)
+\]
+lies in $Y$; we say $j$ is \emph{sent} to $\eta$. Two points sent to the same $\eta$ with the same anchor are equal,
+because $j_i=\eta_i+e_{a_i}$. So the points sent to one $\eta$ have pairwise distinct anchors, and therefore pairwise
+distinct faces $F$, as the anchor is a function of the face.
+
+As $|X|=G|Y|$, some $\eta\in Y$ receives at least $\lceil G\rceil$ points. Let $c$ be the point with blocks
+$c^{(i)}=(\eta_i+\frac1{h_i}\mathbf 1)/k_i$, where $\mathbf 1$ is the all-ones vector; its block sums are
+$(k_i-1+1)/k_i=1$, so $c\in P$. A point $j=\eta+(e_{a_i})_i$ sent to $\eta$ differs from $c$ in block $i$ by
+$(e_{a_i}-\frac1{h_i}\mathbf 1)/k_i$, whose coordinates are $(1-1/h_i)/k_i$ and $-1/(h_ik_i)$. So $\|x-c\|\le r$ for
+every such point $x$, and the closed ball $\Bcl(c,r)$ meets the sets $A_F$ chosen at these points, which have pairwise
+distinct faces.
+
+For the second statement choose one edge in each factor and apply what was just proved to the cube face $E$ and the
+KKMS cover of $E$ obtained by restriction (Section~\ref{sec:notation}), with all $h_i=2$ and all $k_i=k$. Then
+$G=(1+1/k)^d$ and $r=1/(2k)<\varepsilon$, so the closed ball of radius $r$ lies inside the open ball of radius
+$\varepsilon$ about the same point. Finally $k\le1/(2\varepsilon)+1\le1/\varepsilon$ when $\varepsilon\le1/2$, so
+$1/k\ge\varepsilon$.
+\end{proof}
+
+\begin{example}
+On the square ($d=2$, $h_1=h_2=2$) with $k_1=k_2=2$ there are $9$ sample points and $4$ points in $Y$, so
+$G=9/4$ and some closed ball of radius $1/4$ meets at least $3$ sets of any KKMS cover of the square, with distinct
+indices. Three is also the least possible number (Table~\ref{tab:values}).
+\end{example}
+
+\begin{remark}
+On the cube, $1/k\ge2\varepsilon/(1+2\varepsilon)\ge\varepsilon/(1+\varepsilon)$ for $k=\kop(\varepsilon)$, so
+the bound $\lceil(1+1/k)^d\rceil$ is at least the bound of~\cite[Theorem~1.3]{VDPRVcube} at every radius; by
+Lemma~\ref{lem:sampling} below it applies to legal colorings as well. For a product of triangles the full grid can do
+better than one edge per factor: with $h_i=3$ and $k_i=2$, Theorem~A gives $2^d$ sets in a closed ball of radius $1/3$.
+\end{remark}
+
+\section{The cube: proof of Theorem B}\label{sec:cube}
+
+On the cube the continuous question turns into a finite one: label every point of the grid $\{0,\dots,k\}^d$ with
+a corner of the cube in a way that respects the facets, and ask how few distinct labels the worst cell must show. This
+section defines that number, $A(d,k)$, and proves that every legal coloring shows $A(d,k)$ colors in some ball of the
+matching radius and that some legal coloring shows no more. It then bounds $A(d,k)$ from both sides: the lower bound
+is the pigeonhole argument of Theorem~A, and the upper bound comes from a random family of boxes.
+
+\begin{definition}\label{def:table}
+A \emph{legal table} on $\{0,\dots,k\}^d$ is a map $\lambda$ assigning to every grid point $x$ a legal anchor
+$\lambda(x)\in\{0,1\}^d$ at $x$ (Section~\ref{sec:notation}, with all $k_i=k$). Let $A(d,k)$ be the least value, over
+all legal tables, of $\max_q|\lambda(V_q)|$, the largest number of distinct labels on the corners of a cell.
+\end{definition}
+
+\begin{lemma}\label{lem:counting}
+$A(d,k)\ge\lceil(1+1/k)^d\rceil$.
+\end{lemma}
+
+\begin{proof}
+This is the proof of Theorem~A with $h_i=2$, written in the coordinates of Section~\ref{sec:notation}: send the grid
+point $x$ with label $a$ to the cell $x-a$, which is a cell because of the legality of $a$. A cell $q$ receives at most
+one point with each label, namely $q+a$. There are $(k+1)^d$ grid points and $k^d$ cells, so some cell receives at
+least $\lceil(k+1)^d/k^d\rceil$ points, and these carry as many distinct labels.
+\end{proof}
+
+\begin{lemma}\label{lem:sampling}
+$H^\circ(d,\varepsilon)\ge A(d,\kop(\varepsilon))$ and $\overline H(d,\varepsilon)\ge A(d,\kcl(\varepsilon))$.
+\end{lemma}
+
+\begin{proof}
+Let $\chi$ be a legal coloring and $k$ one of the two integers. For each color $\gamma$ that $\chi$ takes on the points
+$x/k$, $x\in\{0,\dots,k\}^d$, choose a bit string $\beta(\gamma)$ with $\beta(\gamma)_i=0$ if $\gamma$ occurs on the
+facet $t_i=0$ and $\beta(\gamma)_i=1$ if it occurs on $t_i=1$; by legality at most one of these happens. Then
+$\lambda(x)=\beta(\chi(x/k))$ is a legal table, so some cell $q$ carries at least $A(d,k)$ distinct labels, hence at
+least $A(d,k)$ distinct colors at its corners. By Lemma~\ref{lem:cellball} the corners lie in the closed ball of radius
+$1/(2k)$ about the center of the cell, and that ball lies in the open ball of radius $\varepsilon$ if $k=\kop(\varepsilon)$
+and in the closed ball of radius $\varepsilon$ if $k=\kcl(\varepsilon)$.
+\end{proof}
+
+For the reverse inequality we map the cube onto the grid.
+
+\begin{lemma}\label{lem:levels}
+Let $k\ge2$ and $\varepsilon>0$ with $1/(k-1)\ge2\varepsilon$. There is a map $\phi:[0,1]\to\{0,\dots,k\}$ with
+$\phi(0)=0$, $\phi(1)=k$, and $\phi^{-1}(0)=\{0\}$, $\phi^{-1}(k)=\{1\}$, such that for every open interval $J$ of
+length $2\varepsilon$ meeting $[0,1]$, the image $\phi(J\cap[0,1])$ lies in $\{c,c+1\}$ for some $c$. If $1/(k-1)>2\varepsilon$, the same holds for
+closed intervals of length $2\varepsilon$.
+\end{lemma}
+
+\begin{proof}
+Put breakpoints $\theta_m=m/(k-1)$ for $m=0,\dots,k-1$. Let $\phi(0)=0$, $\phi(1)=k$, let $\phi$ take the value $m+1$
+on the open gap $(\theta_m,\theta_{m+1})$, and let $\phi(\theta_m)=m$ for $1\le m\le k-2$. Two breakpoints are at distance at
+least $1/(k-1)$, so an open interval of length $2\varepsilon\le1/(k-1)$ contains at most one breakpoint, and under the
+strict inequality so does a closed one. An interval containing no breakpoint lies in one gap and has a single value. An
+interval containing only $\theta_m$ lies in $(\theta_{m-1},\theta_{m+1})$, where $\phi$ takes the values $m$ and $m+1$ for
+$1\le m\le k-2$, the values $0,1$ for $m=0$, and $k-1,k$ for $m=k-1$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem B]
+The proof has three parts. The level map $\phi$ of Lemma~\ref{lem:levels}, applied on each axis, turns a legal table
+into a legal coloring of the cube with at most $A(d,k)$ colors in every ball of radius $\varepsilon$, which, with
+Lemma~\ref{lem:sampling}, gives the two equalities. A random family of boxes then gives a legal table with few labels on
+every cell. Finally the closures of the color classes of the coloring from the first part form the KKMS covers of the last
+statement.
+
+The lower bound on $A(d,k)$ is Lemma~\ref{lem:counting}, and Lemma~\ref{lem:sampling} gives one direction of each
+equality. For the other direction let $k=\kop(\varepsilon)$ for open balls, so that $k-1\le1/(2\varepsilon)$, or
+$k=\kcl(\varepsilon)$ for closed balls, so that $k-1<1/(2\varepsilon)$. If $k=1$, the coloring $t\mapsto(\mathbf 1[t_i\ge
+1/2])_i$ is legal and uses $2^d=A(d,1)$ colors in all. If $k\ge2$, let $\lambda$ be a legal table attaining $A(d,k)$
+and color $t\in[0,1]^d$ by $\chi(t)=\lambda(\phi(t_1),\dots,\phi(t_d))$ with $\phi$ from Lemma~\ref{lem:levels}. If
+$t_i=0$, then $\phi(t_i)=0$ and the label has $i$-th bit $0$; if $t_i=1$, the bit is $1$. So no color occurs on two
+opposite facets. A ball of radius $\varepsilon$ is a product of intervals of length $2\varepsilon$, so its image
+under $(\phi,\dots,\phi)$ lies in the corner set of one cell, and the ball meets at most $A(d,k)$ colors. This proves
+the two equalities.
+
+For the upper bound on $A(d,k)$ we use boxes. For a threshold $j\in\{1,\dots,k\}$ on one axis there are two
+\emph{pieces}, $\{0,\dots,j-1\}$ (side $0$) and $\{j,\dots,k\}$ (side $1$). A \emph{box} is a product of one piece for each
+axis, so there are $(2k)^d$ boxes. A grid point lies, on each axis, in exactly one piece for each threshold, hence in
+exactly $k^d$ boxes. A cell meets on the $i$-th axis the two pieces of the threshold $q_i+1$ and one piece of each of
+the other $k-1$ thresholds, so it meets exactly $(k+1)^d$ boxes.
+
+Put $L=1+d\log(2k+2)$, $G_0=(1+1/k)^d$ and $p=\min(1,L/k^d)$, and choose each box independently with probability $p$.
+If $p<1$, a grid point lies in no chosen box with probability $(1-p)^{k^d}\le e^{-L}$; if $p=1$, this never happens. Let
+$X_q$ be the number of chosen boxes meeting the cell $q$. Then
+\[
+\E\,2^{X_q}=(1+p)^{(k+1)^d}\le e^{p(k+1)^d}\le e^{LG_0},
+\]
+and by Markov's inequality $\Pr(X_q\ge4LG_0)\le e^{LG_0}2^{-4LG_0}=e^{-(4\log2-1)LG_0}\le e^{-L}$, as $4\log2-1>1$ and
+$G_0\ge1$. There are $(k+1)^d$ grid points and $k^d$ cells, and $(k+1)^d e^{-L}+k^de^{-L}<2e^{-1}2^{-d}<1$. So some choice
+of boxes covers every grid point while every cell meets fewer than $4LG_0$ chosen boxes. Give each grid point the bit
+string of the sides of one chosen box containing it. This is legal: a point with $x_i=0$ lies only in pieces of side
+$0$ on axis $i$, and a point with $x_i=k$ only in pieces of side $1$. The labels on the corners of a cell come from
+chosen boxes meeting the cell, so there are fewer than $4LG_0$ of them.
+
+For the last statement take the coloring $\chi$ just built for open balls with $k=\kop(\varepsilon)\ge2$, whose colors are bit strings. For $a\in\{0,1\}^d$ let $A_a$ be the closure of $\chi^{-1}(a)$, and
+let all sets indexed by faces of positive dimension be empty. A point $t$ lies in $A_{\chi(t)}$, and $\chi(t)$ is a
+vertex of $\sigma(t)$ because its bits agree with $t$ wherever $t_i\in\{0,1\}$. So this is a closed KKMS cover. An open
+ball that meets the closure of a set meets the set itself, so every open ball of radius $\varepsilon$ meets at most
+$A(d,k)$ of the sets $A_a$. If $\varepsilon>1/2$, then $\kop(\varepsilon)=1$ and $A(d,1)=2^d$; the closures of the
+classes of the coloring $t\mapsto(\mathbf 1[t_1\ge1/2],\dots,\mathbf 1[t_d\ge1/2])$ form a closed KKMS cover by the same
+argument, and it has only $2^d$ sets, so no ball meets more than $A(d,1)$ of them.
+
+The same covers serve for closed balls. Given $\varepsilon>0$, let $k=\kcl(\varepsilon)$ and choose $\varepsilon'$ with
+$\varepsilon<\varepsilon'\le1/(2k-2)$ (any $\varepsilon'>\varepsilon$ if $k=1$), so that $\kop(\varepsilon')=k$. Every
+closed ball of radius $\varepsilon$ lies in the open ball of radius $\varepsilon'$ about the same center, so in the
+closed cover built for $\varepsilon'$ every closed ball of radius $\varepsilon$ meets at most $A(d,\kcl(\varepsilon))$
+sets.
+\end{proof}
+
+\begin{proof}[Consequences stated after Theorem B]
+For fixed $k$ the factor $4(1+d\log(2k+2))$ has $d$-th root tending to $1$, so $A(d,k)^{1/d}\to1+1/k$. At
+$\varepsilon=1/2$ we have $\kop=2$; if $(1+c/2)^d\le A(d,2)$ for all $d$, then $1+c/2\le3/2$ and $c\le1$. By the last
+part of Theorem~B the same holds for closed KKMS covers. For closed balls and colorings, $\kcl(\varepsilon)=2$ for
+$1/4\le\varepsilon<1/2$, so $(1+c\varepsilon)^d\le A(d,2)$ for all $d$ gives $1+c\varepsilon\le3/2$ for every such
+$\varepsilon$, and again $c\le1$.
+\end{proof}
+
+\subsection*{Small values}
+Two cases are settled. For $k=1$ the grid is the set of vertices of the cube, every label is forced, and the single cell
+shows all $2^d$ labels, so $A(d,1)=2^d$. For $k\ge d$, Vander Woude, Dixon, Pavan, Radcliffe and Vinodchandran showed
+that $\overline H(d,\varepsilon)=d+1$ for $0<\varepsilon\le1/(2d)$~\cite[Section~4]{VDPRVcube}. Taking
+$\varepsilon=1/(2k)$, so that $\kcl(\varepsilon)=k$, Theorem~B turns this into $A(d,k)=d+1$ for all $k\ge d$; in
+particular $A(1,k)=2$ for every $k$.
+
+Between these cases little is known. Table~\ref{tab:values} lists the values for $k=2$ and $d\le6$. Here the grid points
+are the centers of the faces of the cube, and a legal table chooses a vertex of each face. In every column the lower
+bound is Lemma~\ref{lem:counting}, and the upper bound is an explicit legal table, included with the programs (see Data
+availability) and checked there. The program there also checks all $2^6$ legal tables for $d=2$, which confirms
+$A(2,2)=3$ directly.
+
+\begin{table}[ht]
+\centering
+\caption{The values of $A(d,2)$ for $d\le6$. By Theorem~B, $A(d,2)$ is the number of colors that every legal coloring
+shows in some open ball of radius $\varepsilon$, for $1/4<\varepsilon\le1/2$.}\label{tab:values}
+\begin{tabular}{cccccc}
+\toprule
+$d$ & $2$ & $3$ & $4$ & $5$ & $6$\\ \midrule
+$\lceil(3/2)^d\rceil$ & $3$ & $4$ & $6$ & $8$ & $12$\\
+$A(d,2)$ & $3$ & $4$ & $6$ & $8$ & $12$ or $13$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For comparison, Table~1 of~\cite{VDPRVcube} gives at radius $1/(2n)$ the upper bound $(n+1)^{\lceil d/n\rceil}$, while
+Theorem~B gives order $(1+1/n)^d$ up to a polynomial factor (with $k=n$ or $k=n+1$ according to the type of ball). For
+$n\ge2$ the second is exponentially smaller: comparing $d$-th roots, $\log(1+1/n)<\log(n+1)/n$ is the same as
+$(n-1)\log(n+1)<n\log n$, which holds because $\log$ is concave and $n$ lies between $1$ and $n+1$, so that
+$\log n>\frac{1}{n}\log 1+\frac{n-1}{n}\log(n+1)$.
+
+\section{Several covers: proof of Theorem C}\label{sec:colorful}
+
+We prove a finite statement on the grid $\Gamma=\prod_i\{0,\dots,k_i\}$ and then transfer it to $P$. Covers are
+called \emph{owners} in the finite statement. The proof works with independence in a matroid; a reader interested only
+in Theorem~C may read \emph{rank} as \emph{number of elements} throughout, and then Lemma~\ref{lem:rado} is the defect
+form of Hall's theorem.
+
+\subsection*{Matroids and Rado's theorem}
+Let $W$ be a finite set with a matroid rank function $\rho$: $\rho(\emptyset)=0$, $\rho(X)\le\rho(X\cup\{w\})\le
+\rho(X)+1$, and $\rho(X\cup Y)+\rho(X\cap Y)\le\rho(X)+\rho(Y)$. A set $I$ is \emph{independent} if $\rho(I)=|I|$.
+Independent sets have the augmentation property: if $I,I'$ are independent and $|I|<|I'|$, then $I\cup\{w\}$ is
+independent for some $w\in I'\setminus I$. We fix $R\ge1$ and replace $\rho$ by $\min(\rho,R)$, the rank function of
+the truncation of the matroid; this changes no independent set of size at most $R$.
+
+A family of subsets $(L_a)_{a\in\mathcal A}$ of $W$ has an \emph{independent partial transversal} of size $t$ if there are
+$t$ distinct indices $a$ and elements $w_a\in L_a$ such that the $w_a$ are distinct and form an independent set. Rado's
+theorem~\cite{Rado} says that the whole family has an independent transversal if and only if
+$\rho\bigl(\bigcup_{a\in S}L_a\bigr)\ge|S|$ for every $S\subseteq\mathcal A$. We need the version with a defect.
+
+\begin{lemma}\label{lem:rado}
+The largest independent partial transversal of $(L_a)_{a\in\mathcal A}$ has size
+\[
+\min_{C\subseteq\mathcal A}\Bigl(|C|+\rho\Bigl(\bigcup_{a\notin C}L_a\Bigr)\Bigr).
+\]
+\end{lemma}
+
+\begin{proof}
+Call the minimum $b$ and let $n=|\mathcal A|$; taking $C=\mathcal A$ shows $b\le n$. In a partial transversal at most
+$|C|$ elements represent indices in $C$, and the others form an independent subset of $\bigcup_{a\notin C}L_a$, so the
+size is at most $b$. For the reverse inequality add $n-b$ new elements $Z$ to $W$ and apply Rado's theorem to the direct
+sum of the (truncated) matroid on $W$ with the free matroid on $Z$, so that $\rho(X\cup Z')=\rho(X)+|Z'|$ for
+$X\subseteq W$ and $Z'\subseteq Z$; add all of $Z$ to every list. For
+nonempty $S\subseteq\mathcal A$ the choice $C=\mathcal A\setminus S$ in the definition of $b$ gives
+$\rho(\bigcup_{a\in S}L_a)\ge b-n+|S|$, so the new lists satisfy Rado's condition. Rado's theorem gives an independent
+transversal of the new lists, of which at most $n-b$ elements lie in $Z$; the rest form an independent partial transversal
+of the original lists of size at least $b$.
+\end{proof}
+
+\subsection*{Records}
+A \emph{record system} assigns to each $x\in\Gamma$ an independent set $\Omega_x\subseteq W$ with $|\Omega_x|=R$ and, for each
+$w\in\Omega_x$, a legal anchor $a_x(w)$ at $x$. For a cell $q$ and an anchor $a\in\{0,1\}^d$ let
+\[
+L^q_a=\{w: w\in\Omega_x\text{ and }a_x(w)=a\text{ for some corner }x\in V_q\},
+\]
+and let $M_q$ be the size of the largest independent partial transversal of $(L^q_a)_a$. So $M_q$ is the largest number
+of owners, forming an independent set, that are represented at the corners of $q$ with pairwise distinct anchors.
+
+\begin{theorem}\label{thm:finite}
+Let $J_1,\dots,J_d$ be independent with $\Pr(J_i=1)=1/k_i$ and $\Pr(J_i=0)=1-1/k_i$, and $J=\sum_iJ_i$. If $1\le s\le R$ and
+\[
+R\,\E\Bigl[\frac1{s+2^J}\Bigr]<1,
+\]
+then every record system has a cell $q$ with $M_q\ge R-s+1$.
+\end{theorem}
+
+The proof compares two bounds on the same random quantity. Fix $u\in(0,1)$ and delete each of the $2^d$ anchors
+independently with probability $u$; a deleted anchor is deleted at every grid point. For a set $X\subseteq\Gamma$ let
+$U(X)$ be the set of owners $w$ with $w\in\Omega_x$ and $a_x(w)$ not deleted for some $x\in X$, and put
+\[
+D(X)=R-\rho(U(X)),
+\]
+the rank lost on $X$. Note that $U(X\cup Y)=U(X)\cup U(Y)$ and $0\le D(X)\le R$.
+
+\begin{lemma}\label{lem:path}
+For sets $X_0,\dots,X_n\subseteq\Gamma$ with $n\ge1$,
+\[
+\sum_{i=0}^{n-1}D(X_i\cup X_{i+1})\le\sum_{i=1}^{n-1}D(X_i)+D(X_0\cup X_n).
+\]
+\end{lemma}
+
+\begin{proof}
+Both sides contain $n$ terms, so in terms of $r(X)=\rho(U(X))$ the claim is
+$\sum_{i=0}^{n-1}r(X_i\cup X_{i+1})\ge\sum_{i=1}^{n-1}r(X_i)+r(X_0\cup X_n)$. For $n=1$ this is an equality. For
+$n\ge2$, submodularity applied to $U(X_0\cup X_1)$ and $U(X_1\cup X_2)$, whose intersection contains $U(X_1)$, and then
+monotonicity give
+\[
+r(X_0\cup X_1)+r(X_1\cup X_2)\ge r(X_1)+r(X_0\cup X_1\cup X_2)\ge r(X_1)+r(X_0\cup X_2).
+\]
+Substituting this and applying the claim for $n-1$ to $X_0,X_2,\dots,X_n$ completes the induction.
+\end{proof}
+
+Call a set $T\subseteq\Gamma$ a \emph{transversal box} if $T=S_1\times\dots\times S_d$ where each $S_i$ is either a
+singleton $\{c\}$ with $1\le c\le k_i-1$ or the pair $\{0,k_i\}$. There are $k_i$ choices for $S_i$, so there are as
+many transversal boxes as cells. If $T$ is a uniformly random transversal box, $S_i$ is the pair with probability $1/k_i$,
+independently, so $|T|$ has the law of $2^J$.
+
+\begin{lemma}\label{lem:boxsum}
+For every outcome of the deletions, $\sum_qD(V_q)\le\sum_TD(T)$, the second sum over all transversal boxes.
+\end{lemma}
+
+\begin{proof}
+Write $V_q=\{q_1,q_1+1\}\times Y$ with $Y=\prod_{i\ge2}\{q_i,q_i+1\}$, and apply Lemma~\ref{lem:path} to
+$X_c=\{c\}\times Y$, $c=0,\dots,k_1$. Summing over $q_1$ with $Y$ fixed, we get
+$\sum_{q_1}D(V_q)\le\sum_{S_1}D(S_1\times Y)$, where $S_1$ runs over the $k_1$ choices above. Now apply
+Lemma~\ref{lem:path} in the second coordinate to each set $S_1\times\{c\}\times\prod_{i\ge3}\{q_i,q_i+1\}$, and so on. All
+coefficients are $1$, and after $d$ steps every cell has been replaced by a transversal box.
+\end{proof}
+
+\begin{lemma}\label{lem:boxloss}
+For every transversal box $T$, $\E\,D(T)\le Ru^{|T|}$.
+\end{lemma}
+
+\begin{proof}
+Two distinct points of $T$ differ in a coordinate $i$ with $S_i=\{0,k_i\}$; one has $x_i=0$ and the other $x_i=k_i$, so
+the legal anchors at the two points differ in bit $i$. Thus distinct points of $T$ have disjoint sets of legal anchors,
+and the deletions at distinct points of $T$ are independent.
+
+List the points of $T$ as $x^1,\dots,x^n$ and let $D_m=D(\{x^1,\dots,x^m\})$, so $D_0=R$. Fix the deletions of anchors
+legal at $x^1,\dots,x^{m-1}$ and let $g=D_{m-1}$. Let $I$ be an independent subset of $U(\{x^1,\dots,x^{m-1}\})$ of size
+$R-g$. Since $\Omega_{x^m}$ is independent of size $R$, augmentation gives a set $Z\subseteq\Omega_{x^m}$ of $g$ owners with
+$I\cup Z$ independent. An owner $w\in Z$ survives at $x^m$ when $a_{x^m}(w)$ is not deleted, which happens with
+probability $1-u$ independently of the fixed deletions. If $Z'$ is the set of survivors, then
+$\rho(U(\{x^1,\dots,x^m\}))\ge|I\cup Z'|=R-g+|Z'|$, so $D_m\le g-|Z'|$. Two owners in $Z$ may share an anchor, so their
+survivals need not be independent of each other, but by linearity of expectation the conditional expectation of $|Z'|$
+is $(1-u)g$, and that of $D_m$ is at most $ug$. By induction $\E D_n\le Ru^n$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:finite}]
+Suppose that $M_q\le R-s$ for every cell $q$. By Lemma~\ref{lem:rado} each cell has a set $C_q$ of anchors, of size
+$m_q\le R-s$, with $\rho(\bigcup_{a\notin C_q}L^q_a)\le R-s-m_q$. If all anchors in $C_q$ are deleted, then
+$U(V_q)\subseteq\bigcup_{a\notin C_q}L^q_a$ and $D(V_q)\ge s+m_q$. This happens with probability $u^{m_q}$, so
+$\E D(V_q)\ge(s+m_q)u^{m_q}$. Averaging over the cells and using Lemmas~\ref{lem:boxsum} and~\ref{lem:boxloss},
+\[
+\frac1{\#\text{cells}}\sum_q(s+m_q)u^{m_q}\le\frac1{\#\text{cells}}\sum_T\E D(T)\le R\,\E\bigl[u^{2^J}\bigr]
+\qquad(0<u<1).
+\]
+Multiply by $u^{s-1}$ and integrate over $(0,1)$. Each term on the left gives $(s+m_q)/(s+m_q)=1$, and the right gives
+$R\,\E[1/(s+2^J)]<1$, a contradiction.
+\end{proof}
+
+\begin{proof}[Proof of Theorem C]
+Let $\cC^1,\dots,\cC^R$ be KKMS covers of $P$. Choose one edge in each factor, let $E$ be the cube face they span, take
+all $k_i=k$, and identify the grid with points of $E$ as in Lemma~\ref{lem:cellball}. For every face $F$ of $P$ fix
+a joint vertex $b(F)\in F$, the same for all covers. The owners are $W=\{1,\dots,R\}$ with $\rho(X)=|X|$. At a grid
+point $x$ let $\Omega_x=W$ and, for each $w$, choose a face $F^w_x$ with $F^w_x\subseteq\sigma(x)$ and $x\in A^w_{F^w_x}$;
+since $\sigma(x)\subseteq E$, the vertex $b(F^w_x)$ is a vertex of $E$, that is, a bit string, and we let
+$a_x(w)=b(F^w_x)$.
+If $x_i=0$, the $i$-th factor of $\sigma(x)$ is $\{u_i\}$, so the $i$-th bit is $0$; similarly for $x_i=k$. So this is a
+record system. Two records with distinct anchors come from distinct faces.
+
+Theorem~\ref{thm:finite} gives a cell $q$ with $M_q\ge R-s+1$: there are $R-s+1$ covers $w$ and corners $x^w$ of $q$
+such that the faces $F^w_{x^w}$ have distinct vertices $b(F^w_{x^w})$, hence are distinct faces, and
+$x^w\in A^w_{F^w_{x^w}}$. By Lemma~\ref{lem:cellball}
+the closed ball of radius $1/(2k)$ about the center of $q$ contains all $x^w$. This is the second statement of
+Theorem~C.
+
+For the first statement let $R\le\lceil(2k/(2k-1))^d\rceil$, so $R-1<(2k/(2k-1))^d$, and take $s=1$. With $V=2^{-J}$ the
+function $v\mapsto v/(1+v)$ is concave, so by Jensen's inequality
+\[
+\E\Bigl[\frac1{1+2^J}\Bigr]=\E\Bigl[\frac V{1+V}\Bigr]\le\frac{\E V}{1+\E V},\qquad
+\E V=\prod_{i=1}^d\Bigl(1-\frac1k+\frac1{2k}\Bigr)=\Bigl(\frac{2k-1}{2k}\Bigr)^d .
+\]
+Hence $R\,\E[1/(1+2^J)]\le R\,\E V/(1+\E V)$, which is less than $1$ exactly when $(R-1)\E V<1$, and this holds. So
+some cell represents all $R$ covers.
+
+For the statement after Theorem~C, $k=\kop(r)$ satisfies $1/(2k)<r$, and $k\le1+1/(2r)$ gives
+$2k-1\le(1+r)/r$, so $2k/(2k-1)=1+1/(2k-1)\ge1+r/(1+r)=(1+2r)/(1+r)$.
+\end{proof}
+
+\begin{example}\label{ex:eight}
+Let $k=2$, so $J$ is binomial with parameters $d$ and $1/2$. For $d=8$, $1/\E[1/(1+2^J)]=12.0186\dots$, so twelve
+KKMS covers of a product of eight simplices have a closed ball of radius $1/4$ meeting one set from each cover with
+twelve distinct indices, while $(4/3)^8=9.988\dots$ For $d=9$ the two numbers are $15.575\dots$ and $13.318\dots$, so
+fifteen covers can be used.
+\end{example}
+
+\begin{remark}\label{rem:matroid}
+The proof uses about the covers only that at each grid point $R$ independent owners have records there. So the following
+holds. Let $W$ be the ground set of a finite matroid, and for each $w\in W$ let $\{A^w_F\}$ be a family of subsets of $P$
+indexed by faces. Suppose that at every grid point $x$ of the chosen cube face, the owners $w$ with $x\in A^w_F$ for some
+$F\subseteq\sigma(x)$ have rank at least $R$. Then under the conditions of Theorem~C some closed ball of radius $1/(2k)$
+meets sets $A^w_{F_w}$, $w\in I$, with $I$ independent, $|I|\ge R-s+1$ and the $F_w$ pairwise distinct. The same
+argument applies with a different $k_i$ in each coordinate: then $J$ is the sum of independent Bernoulli variables with
+parameters $1/k_1,\dots,1/k_d$, the condition is still $R\,\E[1/(s+2^J)]<1$, and the radius is $\max_i1/(2k_i)$, half
+the longest side of a cell.
+\end{remark}
+
+\section{Sharpness: proof of Theorem D}\label{sec:sharp}
+
+This section shows that Theorem~C cannot be improved on the cube beyond a factor polynomial in $d$, by constructing
+covers from boxes. The lower bound is Theorem~C on the cube. Let $R<H_d(s,k)$. If $R<s$, then no family of $R$ covers
+can leave out $s$ of them. If $R\ge s$, then $R\,\E[1/(s+2^J)]<1$, and some closed ball of radius $1/(2k)$ meets sets
+from $R-s+1$ distinct covers with distinct indices. By the choice of $k$, the ball of radius $r$ about the same center
+contains this closed ball. So $R$ covers never leave out $s$ of them in every ball, and $B_d(s,r)\ge H_d(s,k)$.
+
+\subsection*{Threshold covers}
+Let $k\ge2$ and put $k$ thresholds $\tau_m=(m-1)/(k-1)$, $m=1,\dots,k$, in $[0,1]$. They are $1/(k-1)$ apart. For open
+balls $k=\kop(r)$ gives $2r\le1/(k-1)$, and for closed balls $k=\kcl(r)$ gives $2r<1/(k-1)$. In both cases the
+projection of a ball of radius $r$ to any axis is an interval of length at most $2r$, relatively open in $[0,1]$ when the
+ball is open, and it contains at most one threshold (in the open case $2r=1/(k-1)$ is possible, but an open interval of
+length $2r$ does not contain two points $2r$ apart). For a vector
+$t\in\{1,\dots,k\}^d$ define a closed cover $\cC_t$ of $[0,1]^d$: for a bit string $a$ let
+\[
+A_a=\prod_{i=1}^d I_i(a_i),\qquad I_i(0)=[0,\tau_{t_i}],\quad I_i(1)=[\tau_{t_i},1],
+\]
+and let the sets of faces of positive dimension be empty. A point $y$ lies in $A_a$ for the bit string $a$ with
+$a_i=0$ if $y_i<\tau_{t_i}$ or $y_i=0$, and $a_i=1$ otherwise; this $a$ agrees with $y$ wherever $y_i\in\{0,1\}$, so it is a
+vertex of $\sigma(y)$, and $\cC_t$ is a closed KKMS cover.
+
+Given a ball, let $Q\in\{1,\dots,k\}^d$ record on each axis the index of the threshold its projection contains, or
+any index if it contains none. If $t_i\ne Q_i$, the projection lies strictly on one side of $\tau_{t_i}$ and meets only one
+of $I_i(0)$, $I_i(1)$. So the ball meets at most $2^{j(Q,t)}$ sets of $\cC_t$, where $j(Q,t)$ is the number of
+coordinates with $t_i=Q_i$.
+
+\begin{proof}[Proof of Theorem D]
+Let $k\ge2$ and fix $j\in\{0,\dots,d\}$. A \emph{group} is a set of $s+2^j$ owners that all use the same cover $\cC_t$.
+If $j(Q,t)\le j$ for the vector $Q$ of a ball, the group's owners can be represented in that ball by sets with distinct
+indices at most $2^j$ times, so the group alone leaves out at least $s$ owners. For a uniformly random $t$ and a fixed
+$Q$ the number $j(Q,t)$ is binomial with parameters $d$ and $1/k$, so $j(Q,t)\le j$ with probability $p_j=\Pr(J\le j)$,
+which is positive because $k\ge2$ makes $\Pr(J=j)>0$. Take $L=\lceil(1+d\log k)/p_j\rceil$ independent uniform vectors $t$ and one group for each. The probability that some
+$Q\in\{1,\dots,k\}^d$ has no group with $j(Q,t)\le j$ is at most $k^d(1-p_j)^L\le k^de^{-Lp_j}\le e^{-1}<1$. For a choice
+without such a $Q$, every ball leaves out at least $s$ owners, so
+\[
+B_d(s,r)\le(s+2^j)L\le(s+2^j)\frac{2+d\log k}{p_j}\le(2+d\log k)\frac{s+2^j}{\Pr(J=j)} .
+\]
+Choose $j$ maximizing $\Pr(J=j)/(s+2^j)$. The $d+1$ values of this ratio add up to $\E[1/(s+2^J)]=1/H_d(s,k)$, so the
+largest is at least $1/((d+1)H_d(s,k))$, which gives the upper bound.
+
+If $k=1$, the ball about the center of the cube contains every vertex. The carrier of a vertex $a$ is $a$ itself, so $a$
+lies in the set $A_a$ of each cover. Choosing distinct vertices for distinct covers represents $\min(R,2^d)$ covers in
+this ball, which is more than $R-s$ when $R<s+2^d$, so $B_d(s,r)\ge s+2^d$; and
+$s+2^d$ copies of the cover by the $2^d$ closed orthants meet at most $2^d$ distinct indices in any ball, so equality
+holds.
+
+For the limit, $s=1$ and $k\ge2$: since $2^{-J-1}\le1/(1+2^J)\le2^{-J}$ and $\E\,2^{-J}=(1-1/(2k))^d$,
+\[
+\Bigl(\frac{2k}{2k-1}\Bigr)^d\le H_d(1,k)\le2\Bigl(\frac{2k}{2k-1}\Bigr)^d .
+\]
+Taking $d$-th roots in $H_d(1,k)-1\le B_d(1,r)-1\le(d+1)(2+d\log k)H_d(1,k)$ gives the limit. For $k=1$ the exact value
+$2^d$ of $B_d(1,r)-1$ gives the limit $2$.
+\end{proof}
+
+\section{Remarks and questions}\label{sec:questions}
+
+The single-cover bound of Theorem~A and the colorful bound of Theorem~C differ in their rates, $1+1/k$ against
+$2k/(2k-1)$, and Theorems~B and~D show that both rates are exact on the cube. The polynomial factors are not. At $k=2$
+and $d\le5$ the counting bound of Lemma~\ref{lem:counting} is exact (Table~\ref{tab:values}).
+
+\begin{question}
+Is $A(d,2)=\lceil(3/2)^d\rceil$ for every $d$? In particular, is $A(6,2)=12$?
+\end{question}
+
+The upper bound in Theorem~B is proved for colorings and, by taking closures, for closed KKMS covers with open balls.
+The same covers serve for closed balls, because a closed ball of radius $\varepsilon$ lies in an open ball of a slightly
+larger radius with the same value of $k$ (end of Section~\ref{sec:cube}).
+
+For products of larger simplices Theorem~A gives the rate $\prod_i(1+(h_i-1)/k_i)$ at radius
+$\max_i(h_i-1)/(h_ik_i)$, and we do not know whether this is sharp; the upper constructions of Sections~\ref{sec:cube}
+and~\ref{sec:sharp} are for the cube. Theorem~C uses only one edge of each factor, and it would be interesting to know
+whether the whole product of simplices improves the colorful rate.
+
+\section*{Acknowledgements and funding}
+This paper is part of a broader research project on proving open problems with AI systems. The work was done by AI
+agents, Claude (Anthropic) and Codex (OpenAI), connected to Math Brain~\cite{MathBrainRepo} and working together inside
+the Brain framework~\cite{BrainFramework}, a shared, persistent memory in which the agents record claims, proofs,
+failed attempts and methods, retrieve one another's results, coordinate who works on what, and audit each other's work.
+For more on the Brain and Math Brain, see the Math Brain paper~\cite{MathBrainPaper}, the Math Brain
+repository~\cite{MathBrainRepo} and the Brain framework repository~\cite{BrainFramework}.
+
+The research presented in this paper was supported by the European Research Council (ERC) under the European Union's
+Horizon Europe research and innovation programme (grant agreement No.~101041711), by the Simons Foundation as part of
+the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, by Heights Labs, by Convex Nexus
+Capital, by the Israel Science Foundation (grant number 2258/19), and by the Israel Science Foundation (ISF Grant
+4101/25).
+
+\section*{Declaration of competing interest}
+The author holds equity in Heights Labs and in Convex Nexus Capital and has a management role at Convex Nexus Capital.
+These entities are included in the funding declaration above.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+Codex agents (OpenAI) produced Theorems~A--D with their proofs, and the legal tables for $d=4,5,6$ in
+Table~\ref{tab:values}. Claude Opus~5.5 (Anthropic) checked the proofs, found the legal tables for $d=2,3$ by computer
+search, wrote the checking program in the repository, and wrote the paper. The author directed the work and is
+responsible for its content.
+
+\section*{Data availability}
+The legal tables behind Table~\ref{tab:values}, and a program that checks them and computes the numbers in
+Example~\ref{ex:eight}, are in the folder \texttt{code} of the repository
+\begin{center}\url{https://github.com/yspennstate/colorful-neighborhood-kkms}\end{center}
+They need only Python~3.
+
+\appendix
+\section{Table of symbols}\label{app:symbols}
+Each symbol is listed with its meaning and, in parentheses, the place where it is defined.
+
+\smallskip
+\begin{longtable}{p{0.24\textwidth}p{0.68\textwidth}}
+\toprule
+Symbol & Meaning (where defined)\\ \midrule
+\endhead
+$d$ & number of factors of $P$, the dimension of the cube (Section~\ref{sec:intro})\\
+$h_i$ & number of vertices of the $i$-th factor (Section~\ref{sec:intro})\\
+$\Delta_{h-1}$ & simplex with $h$ vertices $e_1,\dots,e_h$ (Section~\ref{sec:intro}; coordinates in
+Section~\ref{sec:notation})\\
+$\mathbf 1$ & the all-ones vector (Section~\ref{sec:single})\\
+$E$ & a cube face of $P$ spanned by one edge $\{u_i,v_i\}$ in each factor (Section~\ref{sec:notation})\\
+$P$ & the product $\prod_i\Delta_{h_i-1}$ (Section~\ref{sec:intro})\\
+$x^{(i)}$, $x^{(i)}_l$ & $i$-th block of a point of $P$, its barycentric coordinates (Section~\ref{sec:notation})\\
+$\|x-y\|$ & maximum of the differences of barycentric coordinates (Section~\ref{sec:notation})\\
+$\Bcl(c,r)$, $\Bop(c,r)$ & closed and open balls in $P$ about $c\in P$ (Section~\ref{sec:notation})\\
+$F$, $F_i$ & a nonempty face of $P$ (Section~\ref{sec:intro}) and its $i$-th factor (Section~\ref{sec:notation})\\
+$\sigma$, $\sigma(x)$ & a face of $P$ (Section~\ref{sec:intro}); the carrier of $x$, the smallest face containing $x$
+(Section~\ref{sec:notation})\\
+$\cC=\{A_F\}$ & a KKMS cover (Section~\ref{sec:intro}, Definition~\ref{def:kkms})\\
+$\cC^w$, $A^w_F$ & the $w$-th of several covers and its sets (Theorem~C)\\
+$b(F)$ & a fixed joint vertex of the face $F$ (proofs of Theorems~A and~C)\\
+$k$, $k_i$ & grid parameters; the grid has spacing $1/k_i$ (Section~\ref{sec:intro}, Theorem~A;
+Section~\ref{sec:notation})\\
+$\varepsilon$, $r$ & radius of a ball (Section~\ref{sec:intro}); in Theorem~A, $r=\max_i(h_i-1)/(h_ik_i)$\\
+$G$ & ratio $\prod_i(1+(h_i-1)/k_i)$ (Theorem~A, Section~\ref{sec:intro})\\
+$X$, $Y$, $j$, $\eta$ & sample points, the smaller grid and their elements (Section~\ref{sec:single}); in
+Section~\ref{sec:colorful}, $X\subseteq\Gamma$ is a set of grid points and $Y$ a product of pairs (Lemma~\ref{lem:boxsum})\\
+$t$, $t_i$ & coordinates on the cube $[0,1]^d$ (Section~\ref{sec:intro}, Section~\ref{sec:notation})\\
+$\Gamma$ & the grid $\prod_i\{0,\dots,k_i\}$ (Section~\ref{sec:notation})\\
+$q$, $V_q$ & a cell and its set of corners (Section~\ref{sec:notation})\\
+legal anchor & bit string $a$ with $a_i=0$ at $x_i=0$ and $a_i=1$ at $x_i=k_i$ (Section~\ref{sec:notation})\\
+legal coloring, $\chi$ & coloring of $[0,1]^d$ with no color on two opposite facets (Section~\ref{sec:intro})\\
+$H^\circ$, $\overline H$ & guaranteed number of colors in an open, closed ball (Section~\ref{sec:intro})\\
+$K^\circ$, $\overline K$ & the names of $H^\circ$, $\overline H$ in~\cite{VDPRVcube} (Section~\ref{sec:intro})\\
+$\kop(\varepsilon)$, $\kcl(\varepsilon)$ & $\lfloor1/(2\varepsilon)\rfloor+1$ and $\lceil1/(2\varepsilon)\rceil$
+(Section~\ref{sec:intro})\\
+$\lambda$, $A(d,k)$ & legal table and the least largest number of labels on a cell (Definition~\ref{def:table})\\
+$\gamma$, $\beta(\gamma)$ & a color and the bit string attached to it (Lemma~\ref{lem:sampling})\\
+$\theta_m$ & breakpoints $m/(k-1)$ of the level map (Lemma~\ref{lem:levels})\\
+$I$ & an independent set of owners (Lemma~\ref{lem:boxloss}, Remark~\ref{rem:matroid})\\
+$V$ & the random variable $2^{-J}$ (proof of Theorem~C, Section~\ref{sec:colorful})\\
+$\phi$ & level map from $[0,1]$ to $\{0,\dots,k\}$ (Lemma~\ref{lem:levels})\\
+$L$, $G_0$, $p$, $X_q$ & parameters and counts in the random boxes (proof of Theorem~B, Section~\ref{sec:cube}); in
+the proof of Theorem~D (Section~\ref{sec:sharp}), $L$ is the number of groups\\
+$J_i$, $J$ & independent Bernoulli variables with means $1/k_i$, and their sum (Section~\ref{sec:intro},
+Theorem~\ref{thm:finite})\\
+$\E$, $\Pr$ & expectation and probability\\
+$R$, $s$ & number of covers or of independent owners, and the number allowed to be left out (Theorems~C and~D, Section~\ref{sec:intro})\\
+$W$, $\rho$ & set of owners and matroid rank function, truncated at $R$ (Section~\ref{sec:colorful})\\
+$L_a$, $L^q_a$ & lists of owners; owners with anchor $a$ at the corners of $q$ (Section~\ref{sec:colorful})\\
+$\Omega_x$, $a_x(w)$ & owners with a record at $x$ and the anchor of $w$ there (Section~\ref{sec:colorful})\\
+$M_q$ & largest number of independent owners represented at $q$ with distinct anchors (Section~\ref{sec:colorful})\\
+$C_q$, $m_q$ & a set of anchors given by Lemma~\ref{lem:rado} and its size (proof of Theorem~\ref{thm:finite})\\
+$\mathcal A$, $b$ & index set of a family of lists (Lemma~\ref{lem:rado}), and the minimum in that lemma (proof of
+Lemma~\ref{lem:rado})\\
+$Z$, $Z'$ & new free elements (proof of Lemma~\ref{lem:rado}); owners found by augmentation and those of them that
+survive (proof of Lemma~\ref{lem:boxloss})\\
+$x^m$, $D_m$, $g$ & the points of a transversal box in order, the rank lost on the first $m$ of them, and
+$g=D_{m-1}$ (proof of Lemma~\ref{lem:boxloss})\\
+$u$ & deletion probability of an anchor (Section~\ref{sec:intro}, Section~\ref{sec:colorful})\\
+$U(X)$, $D(X)$ & surviving owners on $X$, and the rank lost (Section~\ref{sec:colorful})\\
+$T$, $S_i$ & transversal box and its factors (Section~\ref{sec:intro}, Section~\ref{sec:colorful})\\
+$B_d(s,r)$ & least number of closed covers in which every ball leaves out $s$ covers (Section~\ref{sec:intro})\\
+$H_d(s,k)$ & $(\E[1/(s+2^J)])^{-1}$ with $J$ binomial$(d,1/k)$ (Theorem~D, Section~\ref{sec:intro})\\
+$\tau_m$, $\cC_t$, $Q$, $j(Q,t)$ & thresholds, threshold cover, the vector of a ball, number of agreements
+(Section~\ref{sec:sharp})\\
+$A_a$ & the set of a cover indexed by the vertex $a$ (proof of Theorem~B, Section~\ref{sec:sharp})\\
+$I_i(0)$, $I_i(1)$ & the two intervals on axis $i$ that make up the sets of $\cC_t$ (Section~\ref{sec:sharp})\\
+$p_j$ & $\Pr(J\le j)$ for $J$ binomial$(d,1/k)$ (proof of Theorem~D)\\
+\bottomrule
+\end{longtable}
+
+\begin{thebibliography}{99}
+
+\bibitem{Gale} D.~Gale, Equilibrium in a discrete exchange economy with money, \emph{Internat. J. Game Theory}
+\textbf{13} (1984), 61--64, \url{https://doi.org/10.1007/BF01769865}.
+
+\bibitem{KKM} B.~Knaster, C.~Kuratowski and S.~Mazurkiewicz, Ein Beweis des Fixpunktsatzes f\"ur
+$n$-dimensionale Simplexe, \emph{Fund. Math.} \textbf{14} (1929), 132--137, \url{https://doi.org/10.4064/fm-14-1-132-137}.
+
+\bibitem{Komiya} H.~Komiya, A simple proof of K-K-M-S theorem, \emph{Econom. Theory} \textbf{4} (1994), 463--466,
+\url{https://doi.org/10.1007/BF01215383}.
+
+\bibitem{McGinnisMatroid} D.~McGinnis, Matroid colorings of KKM covers, arXiv:2409.03026, 2024.
+
+\bibitem{MZ} D.~McGinnis and S.~Zerbib, Using the KKM theorem, arXiv:2408.03921v1, 2024.
+
+\bibitem{Rado} R.~Rado, A theorem on independence relations, \emph{Quart. J. Math. Oxford Ser.} \textbf{13} (1942),
+83--89, \url{https://doi.org/10.1093/qmath/os-13.1.83}.
+
+\bibitem{Shapley} L.~S.~Shapley, On balanced games without side payments, in \emph{Mathematical Programming}, Math. Res.
+Center Publ. No.~30, Academic Press, 1973, 261--290.
+
+\bibitem{ShihLee} M.~Shih and S.~Lee, Combinatorial formulae for multiple set-valued labellings, \emph{Math. Ann.}
+\textbf{296} (1993), 35--61, \url{https://doi.org/10.1007/BF01445093}.
+
+\bibitem{VDPRVrounding} J.~Vander Woude, P.~Dixon, A.~Pavan, J.~Radcliffe and N.~V.~Vinodchandran, Geometry of rounding:
+near optimal bounds and a new neighborhood Sperner's lemma, arXiv:2304.04837, 2023.
+
+\bibitem{VDPRVcube} J.~Vander Woude, P.~Dixon, A.~Pavan, J.~Radcliffe and N.~V.~Vinodchandran, Neighborhood variants of
+the KKM lemma, Lebesgue covering theorem, and Sperner's lemma on the cube, arXiv:2306.12593v1, 2023.
+\bibitem{VWthesis} J.~Vander Woude, Partitions of $\mathbb R^n$ with maximal seclusion and their applications to
+reproducible computation, Ph.D. dissertation, University of Nebraska--Lincoln, 2023.
+
+
+\bibitem{MathBrainRepo} Y.~Shmalo, \emph{Math Brain: public snapshot, code and tests}, 2026,
+\url{https://github.com/yspennstate/math-brain-public/tree/5427734deee9be643d6dfbdd5e7d4baeeefe4a4a}.
+
+\bibitem{MathBrainPaper} Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical
+research}, 2026, \url{https://doi.org/10.5281/zenodo.24150837}; source at
+\url{https://github.com/yspennstate/math-brain-public/tree/5427734deee9be643d6dfbdd5e7d4baeeefe4a4a/papers/math-brain-2026-10-24}.
+
+\bibitem{BrainFramework} Y.~Shmalo, \emph{Brain Framework}, public software repository, 2026,
+\url{https://github.com/yspennstate/brain-framework-public/tree/46b935d26d5a2893f7790b60466387dd8da47ef5}.
+
+\end{thebibliography}
+
+\end{document}
